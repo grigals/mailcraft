@@ -1001,18 +1001,18 @@ impl Message {
 
 /// Strip reply and forward prefixes (`Re:`, `RE:`, `Fw:`, `Fwd:`, `Re[2]:`; German `AW:`, `WG:`;
 /// Spanish `RV:`; Italian `R:`, `I:`; French `TR :`; Dutch `Antw:`, `Doorst:`; Slovenian `Odg:`,
-/// `Posl:`), however many there are.
+/// `Posl:`; Latvian `Atb:`, `Pārs:`), however many there are.
 pub fn normalize_subject(subject: &str) -> String {
     topic_of(subject).to_string()
 }
 
 /// [`normalize_subject`] as a part of `subject`, without a copy.
 pub(crate) fn topic_of(subject: &str) -> &str {
-    const PREFIXES: [&str; 15] = ["re", "fw", "fwd", "aw", "wg", "sv", "vs", "tr", "rv", "r", "i", "antw", "doorst", "odg", "posl"];
+    const PREFIXES: [&str; 17] = ["re", "fw", "fwd", "aw", "wg", "sv", "vs", "tr", "rv", "r", "i", "antw", "doorst", "odg", "posl", "atb", "pārs"];
     let mut s = subject.trim();
     while let Some((prefix, rest)) = s.split_once(':') {
         let p = prefix.trim().split('[').next().unwrap_or("").trim();
-        if PREFIXES.iter().any(|x| p.eq_ignore_ascii_case(x)) {
+        if PREFIXES.iter().any(|x| p.eq_ignore_ascii_case(x) || p.to_lowercase() == *x) {
             s = rest.trim();
         } else {
             break;
@@ -1043,6 +1043,7 @@ mod tests {
         assert_eq!(normalize_subject("R: I: Pranzo"), "Pranzo");
         assert_eq!(normalize_subject("Antw: Doorst: Lunch"), "Lunch");
         assert_eq!(normalize_subject("Odg: Posl: Kosilo"), "Kosilo");
+        assert_eq!(normalize_subject("ATB: PĀRS: Pusdienas"), "Pusdienas");
         assert_eq!(normalize_subject("Ristorante: Pranzo"), "Ristorante: Pranzo");
     }
 
