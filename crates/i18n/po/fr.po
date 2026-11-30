@@ -4715,8 +4715,8 @@ msgstr "Date et heure"
 msgid "Date received"
 msgstr "Date de réception"
 
-#. android, command label, interface, name, ribbon
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/engine/src/cmd/view.rs crates/engine/src/session.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/ribbon.rs
+#. android, command label, name, ribbon
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarScreen.kt crates/engine/src/cmd/view.rs crates/engine/src/session.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
 msgid "Day"
 msgstr "Jour"
@@ -12260,8 +12260,8 @@ msgstr "Plus ancien"
 msgid "Oldest on top"
 msgstr "Plus anciens en haut"
 
-#. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PicturesSettings.kt crates/ui-egui/src/forms.rs
+#. android
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PicturesSettings.kt
 #, fuzzy
 msgid "On"
 msgstr "Le jour"
@@ -26666,6 +26666,20 @@ msgstr "{heading} : {reason}"
 #, fuzzy
 msgid "what the server sent is not a picture"
 msgstr "ce que le serveur a envoyé n'est pas une image"
+
+#. interface
+#: crates/ui-egui/src/forms.rs
+#, fuzzy
+msgctxt "when an appointment repeats"
+msgid "Day"
+msgstr "Jour"
+
+#. interface
+#: crates/ui-egui/src/forms.rs
+#, fuzzy
+msgctxt "when an appointment repeats"
+msgid "On"
+msgstr "Le jour"
 
 #. what a command says
 #: crates/engine/src/cmd/account.rs
